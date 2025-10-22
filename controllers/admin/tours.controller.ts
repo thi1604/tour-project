@@ -1,39 +1,36 @@
 import { Request, Response } from "express";
-import categoryModel from "../../models/category.model";
-import { tourModel } from "../../models/tour.model";
-import slugify  from "slugify";
+import CategoryModel from "../../models/category.model";
+import TourModel from "../../models/tour.model";
+import slugify from "slugify";
 import { generateTourCode } from "../../helpers/generate.helper";
-import { toursCategoryModel } from "../../models/tours-category.model";
+import ToursCategoryModel from "../../models/tours-category.model";
 
 export const index = async (req: Request, res: Response) => {
-  const listTours = await tourModel.findAll({
-    where: {
-      deleted: false,
-      status: "active"
-    },
-    raw: true
-  });
+  const listTours = await TourModel.find({
+    deleted: false,
+    status: "active"
+  }).lean();
 
   listTours.forEach(item => {
-    item["images"] = JSON.parse(item["images"])[0];
+    try {
+      const images = JSON.parse(item["images"]);
+      item["images"] = Array.isArray(images) ? images[0] : images;
+    } catch {
+      item["images"] = item["images"];
+    }
   });
-
 
   res.render("admin/pages/tours/index.pug", {
     pageTitle: "Trang danh sách tours",
     listProducts: listTours
   });
-
 };
 
 export const creat = async (req: Request, res: Response) => {
-  const listCategory = await categoryModel.findAll({
-    where: {
-      deleted: false,
-      status: "active"
-    },
-    attributes: ["id", "title", "slug"]
-  });
+  const listCategory = await CategoryModel.find({
+    deleted: false,
+    status: "active"
+  }, { _id: 1, title: 1, slug: 1 }).lean();
 
   res.render("admin/pages/tours/create.pug", {
     pageTitle: "Tạo tour",
@@ -41,17 +38,14 @@ export const creat = async (req: Request, res: Response) => {
   });
 }
 
-export const creatPost = async(req:Request, res: Response) => {
-
-  if(!req.body["position"]){
-     let newPosition  = await tourModel.count({
-      where: {
-        deleted: false,
-        status: "active"
-      }
-     });
-     newPosition += 1;
-     req.body["position"] = newPosition;
+export const creatPost = async (req: Request, res: Response) => {
+  if (!req.body["position"]) {
+    let newPosition = await TourModel.countDocuments({
+      deleted: false,
+      status: "active"
+    });
+    newPosition += 1;
+    req.body["position"] = newPosition;
   }
 
   req.body["linkImg"] = JSON.stringify(req.body["linkImg"]);
@@ -61,7 +55,6 @@ export const creatPost = async(req:Request, res: Response) => {
   });
 
   //Tao tour va luu vao database
-  
   const dataNewTour = {
     title: req.body["title"],
     price: parseInt(req.body["price"]),
@@ -75,32 +68,19 @@ export const creatPost = async(req:Request, res: Response) => {
     slug: slug
   }
 
-  console.log(dataNewTour);
-
-  const tour = await tourModel.create(dataNewTour);
-
-  const idNewTour = tour.dataValues.id;
-  const code = generateTourCode(idNewTour);
-
-  await tourModel.update({
-    code: code
-  }, {
-    where: {
-      id: idNewTour
-    }
-  });
+  const tour = await TourModel.create(dataNewTour);
+  const idNewTour = tour._id;
+  const code = generateTourCode(Number(idNewTour));
+  await TourModel.findByIdAndUpdate(idNewTour, { code: code });
 
   //Cap nhat tour moi theo danh muc cha
-
   const listCategory = req.body["list-id"];
-
-  listCategory.forEach(async item => {
-    item = parseInt(item);
-    await toursCategoryModel.create({
+  for (const item of listCategory) {
+    await ToursCategoryModel.create({
       tour_id: idNewTour,
       category_id: item
     });
-  });
+  }
 
   res.send("ok");
 }

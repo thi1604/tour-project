@@ -1,53 +1,59 @@
-import sequelize from "../config/database";
-import { DataTypes } from "sequelize";
+import mongoose, { Schema, Document } from "mongoose";
 
-const order = sequelize.define("order", {
-  id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    allowNull: false,
-    primaryKey: true
-  },
+export interface IOrder extends Document {
+  code: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  note?: string;
+  status: string;
+  deleted?: boolean;
+  deletedAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const OrderSchema: Schema = new Schema<IOrder>({
   code: {
-    type: DataTypes.STRING(20),
-    allowNull: false,
+    type: String,
+    required: true,
+    maxlength: 20
   },
   fullName: {
-    type: DataTypes.STRING(60),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 60
   },
   email: {
-    type: DataTypes.STRING(60),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 60
   },
   phone: {
-    type: DataTypes.STRING(20),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 20
   },
   note: {
-    type: DataTypes.STRING(300)
+    type: String,
+    maxlength: 300
   },
   status: {
-    type: DataTypes.STRING(10),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 10
   },
   deleted: {
-    type: DataTypes.BOOLEAN,
-    defaultValue: false,
-    allowNull: false
+    type: Boolean,
+    default: false
   },
   deletedAt: {
-    type: DataTypes.DATE
-  },
-  createdAt: {
-    type: DataTypes.DATE
-  },
-  updatedAt: {
-    type: DataTypes.DATE
-  }}, {
-    tableName: "orders",
-    timestamps: true
+    type: Date
   }
-);
+}, {
+  collection: "orders",
+  timestamps: true
+});
 
-export const orderModel = order;
+const OrderModel = mongoose.model<IOrder>("Order", OrderSchema);
+export default OrderModel;

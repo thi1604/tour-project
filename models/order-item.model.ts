@@ -1,39 +1,42 @@
-import sequelize from "../config/database";
-import { DataTypes } from "sequelize";
+import mongoose, { Schema, Document } from "mongoose";
 
-const orderItem = sequelize.define("order_item", {
-  id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    allowNull: false,
-    primaryKey: true
-  },
+export interface IOrderItem extends Document {
+  tourId: number;
+  orderId: number;
+  quantity: number;
+  price: number;
+  discount: number;
+  timeStart?: string;
+}
+
+const OrderItemSchema: Schema = new Schema<IOrderItem>({
   tourId: {
-    type: DataTypes.INTEGER,
-    allowNull: false
+    type: Number,
+    required: true
   },
   orderId: {
-    type: DataTypes.INTEGER,
-    allowNull: false
+    type: Number,
+    required: true
   },
   quantity: {
-    type: DataTypes.INTEGER,
-    allowNull: false
+    type: Number,
+    required: true
   },
-  price : {
-    type: DataTypes.INTEGER,
-    allowNull: false
+  price: {
+    type: Number,
+    required: true
   },
-  discount : {
-    type: DataTypes.INTEGER,
-    allowNull: false
+  discount: {
+    type: Number,
+    required: true
   },
   timeStart: {
-    type: DataTypes.TIME
+    type: String
   }
 }, {
-  tableName: "order_item",
-  timestamps: false // Khong khai bao, mac dinh la true(neu trong database khong co 2 truong creat, updateAt thi se khong duocc them vao db)
+  collection: "order_item",
+  timestamps: false
 });
 
-export const orderItemModel = orderItem;
+const OrderItemModel = mongoose.model<IOrderItem>("OrderItem", OrderItemSchema);
+export default OrderItemModel;

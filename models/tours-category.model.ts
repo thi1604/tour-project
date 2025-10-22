@@ -1,28 +1,23 @@
-import sequelize from "../config/database";
-import { DataTypes } from "sequelize";
+import mongoose, { Schema, Document } from "mongoose";
 
-const toursCategory = sequelize.define("tour-category",{
+export interface IToursCategory extends Document {
+  tour_id: number;
+  category_id: number;
+}
+
+const ToursCategorySchema: Schema = new Schema<IToursCategory>({
   tour_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    primaryKey: true,
-    references: {
-      model: "tours",
-      key: "id"
-    }
+    type: Number,
+    required: true
   },
   category_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    primaryKey: true,
-    references: {
-      model: "categories",
-      key: "id"
-    }
+    type: Number,
+    required: true
   }
 }, {
-  tableName: "tours_categories",
+  collection: "tours_categories",
   timestamps: false
 });
 
-export const toursCategoryModel = toursCategory;
+const ToursCategoryModel = mongoose.model<IToursCategory>("ToursCategory", ToursCategorySchema);
+export default ToursCategoryModel;

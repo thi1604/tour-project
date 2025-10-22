@@ -1,70 +1,83 @@
-import sequelize from "../config/database";
+import mongoose, { Schema, Document } from "mongoose";
 
-import { DataTypes } from "sequelize";
+export interface ITour extends Document {
+  title: string;
+  code?: string;
+  images: string;
+  price?: number;
+  discount?: number;
+  information?: string;
+  schedule?: string;
+  timeStart?: string;
+  stock?: number;
+  status?: string;
+  position?: number;
+  slug: string;
+  deleted?: boolean;
+  deletedAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
 
-const tour = sequelize.define("tours", {
-  id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    allowNull: false,
-    primaryKey: true
-  }, 
+const TourSchema: Schema = new Schema<ITour>({
   title: {
-    type: DataTypes.STRING(255),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 255
   },
   code: {
-    type: DataTypes.STRING(20)
+    type: String,
+    maxlength: 20
   },
   images: {
-    type: DataTypes.STRING(500),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 500
   },
   price: {
-    type: DataTypes.NUMBER
+    type: Number
   },
   discount: {
-    type: DataTypes.NUMBER
+    type: Number
   },
   information: {
-    type: DataTypes.STRING(300)
+    type: String,
+    maxlength: 300
   },
   schedule: {
-    type: DataTypes.STRING(300)
+    type: String,
+    maxlength: 300
   },
   timeStart: {
-    type: DataTypes.TIME
+    type: String
   },
   stock: {
-    type: DataTypes.NUMBER
+    type: Number
   },
   status: {
-    type: DataTypes.STRING(10),
-    defaultValue: "active"
+    type: String,
+    maxlength: 10,
+    default: "active"
   },
   position: {
-    type: DataTypes.NUMBER
+    type: Number
   },
   slug: {
-    type: DataTypes.STRING(30),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 30
   },
   deleted: {
-    type: DataTypes.BOOLEAN,
-    defaultValue: false
+    type: Boolean,
+    default: false
   },
   deletedAt: {
-    type: DataTypes.DATE
-  },
-  createdAt: {
-    type: DataTypes.DATE
-  },
-  updatedAt: {
-    type: DataTypes.DATE
+    type: Date
   }
 }, {
-  tableName: "tours",
+  collection: "tours",
   timestamps: true
 });
 
-export const tourModel = tour;
+const TourModel = mongoose.model<ITour>("Tour", TourSchema);
+export default TourModel;

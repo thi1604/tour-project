@@ -1,44 +1,55 @@
-import sequelize from "../config/database";
-import { DataType, DataTypes } from "sequelize";
+import mongoose, { Schema, Document } from "mongoose";
 
-const categoryModel =  sequelize.define("categories", {
-  id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    allowNull: false,
-    primaryKey: true
-  },
+export interface ICategory extends Document {
+  title: string;
+  image?: string;
+  description?: string;
+  status?: string;
+  position?: number;
+  slug: string;
+  deleted?: boolean;
+  deletedAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const CategorySchema: Schema = new Schema<ICategory>({
   title: {
-    type: DataTypes.STRING(255),
-    allowNull: false
+    type: String,
+    required: true,
+    maxlength: 255
   },
   image: {
-    type: DataTypes.STRING(400),
-    allowNull: true
+    type: String,
+    maxlength: 400,
+    default: null
   },
   description: {
-    type: DataTypes.TEXT("long")
+    type: String
   },
   status: {
-    type: DataTypes.STRING(50)
+    type: String,
+    maxlength: 50
   },
   position: {
-    type: DataTypes.INTEGER
+    type: Number
   },
   slug: {
-    type: DataTypes.STRING(255),
-    allowNull: false,
+    type: String,
+    required: true,
+    maxlength: 255
   },
   deleted: {
-    type: DataTypes.BOOLEAN,
-    defaultValue: false, // Đặt giá trị mặc định là false
+    type: Boolean,
+    default: false,
   },
   deletedAt: {
-    type: DataTypes.DATE,
-  },
+    type: Date
+  }
 }, {
-  tableName: 'categories',
   timestamps: true,
+  collection: 'categories'
 });
 
-export default categoryModel;
+const CategoryModel = mongoose.model<ICategory>("Category", CategorySchema);
+export default CategoryModel;

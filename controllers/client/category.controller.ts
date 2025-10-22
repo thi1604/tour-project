@@ -1,14 +1,9 @@
-import { raw } from "body-parser";
-import {Request, Response} from "express";
-import categoryModel from "../../models/category.model";
+import { Request, Response } from "express";
+import CategoryModel from "../../models/category.model";
 
-export const index = async(req:Request, res: Response) => {
-  const listCategory = await categoryModel.findAll({
-    where: {
-      deleted: false,
-      status: "active"
-    },
-    raw: true
+export const index = async (req: Request, res: Response) => {
+  const listCategory = await CategoryModel.find({
+    status: "active"
   });
 
   res.render("client/pages/category/index.pug", {

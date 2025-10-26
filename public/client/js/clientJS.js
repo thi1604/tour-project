@@ -1,11 +1,11 @@
 // const { json } = require("stream/consumers");
-
+// import json from "stream/consumers";
 // import {json} from "stream/consumers";
 
 // Display image follow Swiper
 const tourImage = document.querySelector(".tour-imgs");
 
-if(tourImage) {
+if (tourImage) {
   const swiper = new Swiper(".tour-imgs", {
     loop: true,
     spaceBetween: 10,
@@ -29,17 +29,18 @@ if(tourImage) {
 
 const cart = localStorage.getItem("cart");
 
-if(!cart){
+if (!cart) {
   localStorage.setItem("cart", JSON.stringify([]));
 };
 
 // showAlert
 
 const showAlert = () => {
-  const alert = document.querySelector(".my-alert");
-  if(alert){
+  const alert = document.querySelector("[show-alert]");
+  console.log(alert);
+  if (alert) {
     alert.setAttribute("show", "play");
-    setTimeout(()=>{
+    setTimeout(() => {
       alert.setAttribute("show", "hidden");
     }, 1500);
   }
@@ -50,7 +51,7 @@ const showAlert = () => {
 // showQuantityInCart
 const showCart = () => {
   const cart = document.querySelector("[my-cart]");
-  if(cart){
+  if (cart) {
     const myCart = JSON.parse(localStorage.getItem("cart"));
     const lengtCart = cart.querySelector("span");
     lengtCart.innerHTML = myCart.length;
@@ -61,25 +62,25 @@ const showCart = () => {
 showCart();
 
 const formCart = document.querySelector("[form-add-to-cart]");
-if(formCart){
+if (formCart) {
   // console.log(formCart);
-  formCart.addEventListener("submit", (event)=> {
+  formCart.addEventListener("submit", (event) => {
     event.preventDefault();
     let tourId = formCart.getAttribute("tour-id");
     let quantity = formCart.querySelector("input").value;
     tourId = parseInt(tourId);
     quantity = parseInt(quantity);
     // console.log(tourId, quantity);
-    if(tourId && quantity){
+    if (tourId && quantity) {
       let cart = localStorage.getItem("cart");
       cart = JSON.parse(cart);
       let exist = cart.find(item => item.tourId == tourId);
       // console.log(exist);
-      if(exist){ // If exist tourId in cart, update quantity of tourID in cart
+      if (exist) { // If exist tourId in cart, update quantity of tourID in cart
         exist.quantity = parseInt(exist.quantity);
         exist.quantity += quantity;
       }
-      else{ // Create data and push to cart
+      else { // Create data and push to cart
         const newTour = {
           tourId: tourId,
           quantity: quantity
@@ -95,13 +96,13 @@ if(formCart){
 
 const deleteTour = () => {
   const listButtonDel = document.querySelectorAll("[btn-delete]");
-  if(listButtonDel.length > 0){
+  if (listButtonDel.length > 0) {
     listButtonDel.forEach(item => {
-      item.addEventListener("click", ()=> {
+      item.addEventListener("click", () => {
         const tourId = item.getAttribute("btn-delete");
         // console.log(tourId);
         const listTourId = JSON.parse(localStorage.getItem("cart"));
-        const updateCart = listTourId.filter(item=> item.tourId != tourId);
+        const updateCart = listTourId.filter(item => item.tourId != tourId);
         localStorage.setItem("cart", JSON.stringify(updateCart));
         window.location.reload();
       });
@@ -110,18 +111,18 @@ const deleteTour = () => {
 };
 
 const tableCart = document.querySelector("[table-cart]");
-if(tableCart){
-  fetch("cart/listTourJson",{
+if (tableCart) {
+  fetch("cart/listTourJson", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
     body: localStorage.getItem("cart")
   })
-  .then(res => res.json())
-  .then(data => {
-    if(data.code == 200){
-      const htmlArray = data.listTours.map((item, index) => `
+    .then(res => res.json())
+    .then(data => {
+      if (data.code == 200) {
+        const htmlArray = data.listTours.map((item, index) => `
       <tr>
         <td>${index + 1}</td>
         <td>
@@ -144,21 +145,21 @@ if(tableCart){
         </td>
       </tr>
     `)
-    const tbody = tableCart.querySelector("tbody");
-    tbody.innerHTML = htmlArray.join("");
-    let totalElement = document.querySelector("span[total-price]");
-    if(totalElement){
-      totalElement.innerHTML = data.totalCart.toLocaleString();
-    }
-    deleteTour();
-  }
-  })
+        const tbody = tableCart.querySelector("tbody");
+        tbody.innerHTML = htmlArray.join("");
+        let totalElement = document.querySelector("span[total-price]");
+        if (totalElement) {
+          totalElement.innerHTML = data.totalCart.toLocaleString();
+        }
+        deleteTour();
+      }
+    })
 }
 
 
 const formOrder = document.querySelector("[form-order]");
-if(formOrder){
-  formOrder.addEventListener("submit", (event)=> {
+if (formOrder) {
+  formOrder.addEventListener("submit", (event) => {
     event.preventDefault();
     const cart = JSON.parse(localStorage.getItem("cart"));
     const dataCart = {
@@ -177,16 +178,16 @@ if(formOrder){
       },
       body: JSON.stringify(dataCart)
     })
-    .then(res => res.json())
-    .then(data => {
-      if(data.code == 200){
-        localStorage.setItem("cart", JSON.stringify([]));
-        console.log(data);
-        window.location.href = `/order/success/${data.codeOrderId}`;
-      }
-      else{
-        console.log("error");
-      }
-    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.code == 200) {
+          localStorage.setItem("cart", JSON.stringify([]));
+          console.log(data);
+          window.location.href = `/order/success/${data.codeOrderId}`;
+        }
+        else {
+          console.log("error");
+        }
+      })
   });
 }

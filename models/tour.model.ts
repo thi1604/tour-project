@@ -79,5 +79,5 @@ const TourSchema: Schema = new Schema<ITour>({
   timestamps: true
 });
 
-const TourModel = mongoose.model<ITour>("Tour", TourSchema);
+const TourModel = mongoose.model<ITour>("Tours", TourSchema);
 export default TourModel;

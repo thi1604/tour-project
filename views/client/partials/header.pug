@@ -12,6 +12,18 @@ header.header
               a(href="/") Trang chủ
             li
               a(href="/categories") Danh mục
-            li
-              a(href="/cart" my-cart) Giỏ hàng (<span>0</span>)
+            if (!user)
+              li
+                a(href="/user/signup") Đăng kí
+              li
+                a(href="/user/login") Đăng nhập
+            else 
+              li(class="infor-user")
+                a(href=`/user/detail/${user.id}`) #{user.fullName}
+                .img-user 
+                  img(src=user.avatar, alt=user.fullName)
+              li
+                a(href="/user/logout") Đăng xuất
+              li
+                a(href="/cart" my-cart) Giỏ hàng (<span>0</span>)
           

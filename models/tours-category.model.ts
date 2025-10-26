@@ -1,17 +1,17 @@
 import mongoose, { Schema, Document } from "mongoose";
 
 export interface IToursCategory extends Document {
-  tour_id: number;
-  category_id: number;
+  tour_id: string;
+  category_id: string;
 }
 
 const ToursCategorySchema: Schema = new Schema<IToursCategory>({
   tour_id: {
-    type: Number,
+    type: String,
     required: true
   },
   category_id: {
-    type: Number,
+    type: String,
     required: true
   }
 }, {

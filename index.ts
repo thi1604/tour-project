@@ -5,10 +5,10 @@ dotenv.config();
 // import {prefixAdmin} from "./config/system";
 // import {routesClient} from "./routes/client/index.route";
 import bodyParser from "body-parser";
-// import cookieParser from "cookie-parser";
+import cookieParser from "cookie-parser";
 import methodOverride from "method-override";
-// import session from "express-session";
-// import flash from "express-flash";
+import session from "express-session";
+import flash from "express-flash";
 // import { routesAdmin } from "./routes/admin/index.route";
 import path from "path";
 const app: Express = express();
@@ -29,6 +29,29 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json())
 app.set("views", "./views");
 app.set('view engine', "pug");
+
+// Nhung flash
+app.use(session({
+  secret: 'keyboard cat',            // Chuỗi dùng để ký session ID
+  resave: false,                    // Không lưu session nếu không có thay đổi
+  saveUninitialized: false,         // Chỉ lưu session khi có dữ liệu
+  cookie: { maxAge: 60000 }         // Không yêu cầu HTTPS cho cookie (chỉ dùng cho môi trường phát triển)
+}));
+
+declare global {
+  namespace Express {
+    interface Request {
+      flash(messageType: string, message?: string): void;
+      flash(messageType: string): string[];
+    }
+  }
+}
+
+app.use(cookieParser('ThiBeo'));
+app.use(session({ cookie: { maxAge: 60000 }}));
+app.use(flash());
+// End Nhung flash
+
 app.locals["prefix"] = prefixAdmin;
 //Nhung tinymce
 app.use('/tinymce', express.static(path.join(__dirname, 'node_modules', 'tinymce')));

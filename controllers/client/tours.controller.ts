@@ -33,8 +33,6 @@ export const index = async (req: Request, res: Response) => {
     status: "active"
   }).lean();
 
-  console.log(tours);
-
   for (const item of tours) {
     if (item["images"]) {
       let listImage;

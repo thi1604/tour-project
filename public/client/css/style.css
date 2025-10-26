@@ -154,7 +154,7 @@ a:hover {
 /*End addition */
 
 /* alert */
-.my-alert {
+/* .my-alert {
   width: 30%;
   position: absolute;
   top: 30px;
@@ -167,9 +167,63 @@ a:hover {
 
 .my-alert[show=play] {
   display: inline-block;
+} */
+
+/* previewImage */
+.image-preview {
+    width: 100px;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+  }
+  /* End previewImage */
+
+
+/* avatar-user */
+ul .infor-user {
+    display: flex;
+    gap: 5px;
 }
 
-/* End alert */
+ul .infor-user a {
+    order: 1;
+}
+.img-user {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.img-user img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    order: 0;
+}
+/* End avatar-user */
+
+
+/* Show-alert */
+
+.show-alert {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    z-index: 999;
+    font-size: 25px;
+    padding: 5px;
+}
+
+.alert-success {
+    border-radius: 10px;}
+
+.show-alert.hidden {
+    display: none;
+}
+/* End Show-alert */
 
 /* .col-8 {
   width: 50%;

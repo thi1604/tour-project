@@ -1,6 +1,44 @@
 extends ../../layouts/default.pug
 include ../../mixins/box-head.pug
 
-
-block main 
-  h1 Trang chu tam thoi
+block main
+  .home-hero
+    .container
+      .row.align-items-center
+        .col-md-6
+          h1.text-primary.font-weight-bold.mb-4 Chào mừng đến với Top Travel
+          p.lead Khám phá những tour du lịch hấp dẫn, trải nghiệm tuyệt vời cùng chúng tôi!
+          a.btn.btn-lg.btn-primary.mt-3(href="/categories") Khám phá tour ngay
+        .col-md-6.text-center
+          img(src="/client/img/hero-travel.jpg", alt="Top Travel", style="max-width: 100%; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.1);")
+  .home-categories.mt-5
+    .container
+      +box-head('Danh mục nổi bật')
+      .row
+        each category in categories
+          .col-md-4.mb-4
+            .card.shadow-sm
+              img.card-img-top(src=category.image, alt=category.title, style="height:200px;object-fit:cover;")
+              .card-body.text-center
+                h5.card-title= category.title
+                p.card-text= category.description
+                a.btn.btn-outline-primary(href=`/tours/${category.slug}`) Xem chi tiết
+  .home-features.mt-5
+    .container
+      +box-head('Tại sao chọn Top Travel?')
+      .row.text-center
+        .col-md-4
+          i.fas.fa-globe-asia.fa-3x.text-primary.mb-3
+          h5.font-weight-bold Du lịch toàn cầu
+          p Khám phá hàng trăm tour trong nước và quốc tế.
+        .col-md-4
+          i.fas.fa-star.fa-3x.text-warning.mb-3
+          h5.font-weight-bold Dịch vụ chất lượng
+          p Đội ngũ chuyên nghiệp, hỗ trợ tận tâm 24/7.
+        .col-md-4
+          i.fas.fa-money-bill-wave.fa-3x.text-success.mb-3
+          h5.font-weight-bold Giá tốt nhất
+          p Cam kết giá cạnh tranh, nhiều ưu đãi hấp dẫn.
+  .home-cta.mt-5.py-5.bg-light.text-center
+    h2.font-weight-bold.text-primary Đặt tour ngay hôm nay để nhận ưu đãi đặc biệt!
+    a.btn.btn-lg.btn-success.mt-3(href="/user/signup") Đăng ký tài khoản

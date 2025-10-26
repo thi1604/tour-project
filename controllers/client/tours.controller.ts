@@ -49,7 +49,7 @@ export const index = async (req: Request, res: Response) => {
   }
 
   res.render("client/pages/tour/index.pug", {
-    pageTitle: `Danh sách tours theo danh mục`,
+    pageTitle: `Danh sách tours trong ${category.title}`,
     tours: tours
   });
 };
@@ -61,6 +61,7 @@ export const detail = async (req: Request, res: Response) => {
     deleted: false,
     status: "active"
   }).lean();
+
   if (!thisTour) {
     return res.render("client/pages/tour/detail.pug", {
       pageTitle: "Chi tiết tour",

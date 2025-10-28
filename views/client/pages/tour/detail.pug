@@ -1,7 +1,7 @@
 extends ../../layouts/default.pug
 include ../../mixins/box-head.pug
 block main
-  .alert.alert-success.my-alert(role="alert" show="hidden") Cập nhật thành công!
+  .alert.alert-success.show-alert(role="alert" show="hidden") Cập nhật thành công!
   .tour-detail
     .container.my-3
       .row
@@ -9,7 +9,7 @@ block main
           .inner-images
             div(style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff" class="swiper tour-imgs2")
               .swiper-wrapper
-                for img in itemTour.images 
+                for img in itemTour.images
                   .swiper-slide
                     .inner-image
                       img(src=img)
@@ -18,7 +18,7 @@ block main
           .inner-images
             div(thumbsSlider="" class="swiper tour-imgs")
               .swiper-wrapper
-                for img in itemTour.images 
+                for img in itemTour.images
                   .swiper-slide
                     .inner-image
                       img(src=img)
@@ -35,28 +35,31 @@ block main
           .inner-percent Giảm tới #{itemTour.discount}%
           form(
             form-add-to-cart
-            tour-id=itemTour.id
+            tour-id=itemTour._id
           )
-            input(
-              class="form-control mb-2"
-              type="number"
-              name="quantity"
-              value="1"
-              min="1"
-              max="10"
-            )
-            button(
-              type="submit"
-              class="btn btn-success btn-block"
-            ) Thêm vào giỏ hàng
-          
+            if (user)
+              input(
+                class="form-control mb-2"
+                type="number"
+                name="quantity"
+                value="1"
+                min="1"
+                max="10"
+              )
+              button(
+                type="submit"
+                class="btn btn-success btn-block"
+              ) Thêm vào giỏ hàng
+            else
+              a(href="/user/login") Đăng nhập
+
       .row
         .col-12
           .inner-infomation
             .inner-label Thông tin tour
             .inner-text
               | #{itemTour.information}
-        
+
         .col-12
           .inner-infomation
             .inner-label Lịch trình tour

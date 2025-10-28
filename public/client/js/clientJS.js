@@ -1,6 +1,3 @@
-// const { json } = require("stream/consumers");
-// import json from "stream/consumers";
-// import {json} from "stream/consumers";
 
 // Display image follow Swiper
 const tourImage = document.querySelector(".tour-imgs");
@@ -35,9 +32,16 @@ if (!cart) {
 
 // showAlert
 
+const alert = document.querySelector('.show-alert');
+if (alert) {
+  alert.setAttribute("show", "play");
+  setTimeout(() => {
+    alert.setAttribute("show", "hidden");
+  }, 1500);
+}
+
 const showAlert = () => {
-  const alert = document.querySelector("[show-alert]");
-  console.log(alert);
+  const alert = document.querySelector('.show-alert');
   if (alert) {
     alert.setAttribute("show", "play");
     setTimeout(() => {
@@ -63,14 +67,13 @@ showCart();
 
 const formCart = document.querySelector("[form-add-to-cart]");
 if (formCart) {
-  // console.log(formCart);
   formCart.addEventListener("submit", (event) => {
     event.preventDefault();
     let tourId = formCart.getAttribute("tour-id");
     let quantity = formCart.querySelector("input").value;
-    tourId = parseInt(tourId);
+    // tourId = Number(tourId);
     quantity = parseInt(quantity);
-    // console.log(tourId, quantity);
+    console.log(tourId, quantity);
     if (tourId && quantity) {
       let cart = localStorage.getItem("cart");
       cart = JSON.parse(cart);
